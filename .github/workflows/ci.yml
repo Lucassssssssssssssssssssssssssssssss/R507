@@ -48,6 +48,9 @@ jobs:
           php bin/console cache:clear --env=dev
           vendor/bin/phpstan analyse --configuration=phpstan.dist.neon --no-progress
 
+      - name: PHP CS Fixer
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php
+
       - name: Setup test database
         env:
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/symfony_test?serverVersion=8.0.32&charset=utf8mb4
