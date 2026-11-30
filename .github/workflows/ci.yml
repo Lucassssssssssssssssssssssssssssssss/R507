@@ -39,6 +39,15 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress
 
+      - name: Run PHPStan
+        env:
+          APP_ENV: dev
+          APP_DEBUG: '1'
+          DATABASE_URL: mysql://root:root@127.0.0.1:3306/symfony_test?serverVersion=8.0.32&charset=utf8mb4
+        run: |
+          php bin/console cache:clear --env=dev
+          vendor/bin/phpstan analyse --configuration=phpstan.dist.neon --no-progress
+
       - name: Setup test database
         env:
           DATABASE_URL: mysql://root:root@127.0.0.1:3306/symfony_test?serverVersion=8.0.32&charset=utf8mb4

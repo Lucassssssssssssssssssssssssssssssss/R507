@@ -28,7 +28,7 @@ class Contact
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(length: 20)]
-    private ?string $status = 'new';
+    private string $status = 'new';
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Assert\Regex(
@@ -90,7 +90,7 @@ class Contact
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): string
     {
         return $this->status;
     }
