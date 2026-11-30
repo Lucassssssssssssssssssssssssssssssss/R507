@@ -32,6 +32,7 @@ jobs:
           php-version: '8.4'
           extensions: mbstring, xml, ctype, iconv, intl, pdo, pdo_mysql, dom
           coverage: xdebug
+          tools: composer:v2, symfony-cli
 
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
@@ -50,6 +51,9 @@ jobs:
 
       - name: PHP CS Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php
+
+      - name: Security Check
+        run: symfony check:security
 
       - name: Setup test database
         env:
